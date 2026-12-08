@@ -1,0 +1,17 @@
+{
+  "name": "La Vie en Jeu",
+  "short_name": "La Vie en Jeu",
+  "description": "Jeu de plateau de la vie : études, travail, mariage, enfants et duels, en ligne ou sur le même écran.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#123b2c",
+  "theme_color": "#123b2c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
