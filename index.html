@@ -83,7 +83,7 @@ button.primary{background:#ffcc33;font-weight:700}
   <div class="opts" style="margin-top:0"><div><label for="nPlayers" data-t="nPlayers"></label><select id="nPlayers"><option value="2" data-t="p2"></option><option value="3" data-t="p3"></option><option value="4" data-t="p4"></option></select></div></div>
   <div id="prows"></div>
   <div class="opts">
-    <div><label for="optTarget" data-t="target"></label><select id="optTarget"><option value="600" data-t="t600"></option><option value="1000" selected data-t="t1000"></option><option value="1500" data-t="t1500"></option></select></div>
+    <div><label for="optTarget" data-t="target"></label><select id="optTarget"><option value="400" data-t="t600"></option><option value="600" selected data-t="t1000"></option><option value="900" data-t="t1500"></option></select></div>
     <div><label for="optLoot" data-t="loot"></label><select id="optLoot"><option value="0.25" data-t="l25"></option><option value="0.5" selected data-t="l50"></option><option value="1" data-t="l100"></option></select></div>
     <div><label for="optDice" data-t="dice"></label><select id="optDice"><option value="1" selected data-t="d1"></option><option value="2" data-t="d2"></option></select></div>
     <div><label for="optSpeed" data-t="speed"></label><select id="optSpeed"><option value="1.6" data-t="slow"></option><option value="1" selected data-t="normal"></option><option value="0.45" data-t="fast"></option></select></div>
@@ -118,19 +118,20 @@ button.primary{background:#ffcc33;font-weight:700}
 
 <style>
 /* plateau : couronne de cases épaisse, centre plus petit */
-#board{display:grid;grid-template-columns:2.5fr repeat(11,1fr) 2.5fr;grid-template-rows:2.5fr repeat(11,1fr) 2.5fr;width:100%;height:100%;background:var(--paper);border:3px solid #0d2a1f;border-radius:10px;overflow:hidden;position:relative}
-.cell{border:1px solid var(--line);position:relative;display:flex;flex-direction:column;align-items:center;font-size:clamp(7px,1vw,12px);line-height:1.05;text-align:center;overflow:hidden;background:var(--paper);min-width:0;min-height:0;padding-top:2px}
+#board{display:grid;grid-template-columns:1.7fr repeat(5,1fr) 1.7fr;grid-template-rows:1.7fr repeat(5,1fr) 1.7fr;width:100%;height:100%;background:var(--paper);border:3px solid #0d2a1f;border-radius:10px;overflow:hidden;position:relative}
+.cell{border:1px solid var(--line);position:relative;display:flex;flex-direction:column;align-items:center;font-size:clamp(9px,1.45vw,16px);line-height:1.1;text-align:center;overflow:hidden;background:var(--paper);min-width:0;min-height:0;padding-top:2px}
 .cell .band{position:absolute;background:var(--b)}
-.cell.bot .band{top:0;left:0;right:0;height:14%}.cell.top .band{bottom:0;left:0;right:0;height:14%}
-.cell.lft .band{top:0;bottom:0;inset-inline-end:0;width:12%}.cell.rgt .band{top:0;bottom:0;inset-inline-start:0;width:12%}
-.cell.bot{padding-top:clamp(5px,1.3vw,11px)}.cell.top{padding-bottom:clamp(5px,1.3vw,11px)}.cell.lft,.cell.rgt{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:0 3px;padding:2px 14%}
+.cell{--bw:clamp(6px,1.3vw,13px)}
+.cell.bot .band{top:0;left:0;right:0;height:var(--bw)}.cell.top .band{bottom:0;left:0;right:0;height:var(--bw)}
+.cell.lft .band{top:0;bottom:0;inset-inline-end:0;width:var(--bw)}.cell.rgt .band{top:0;bottom:0;inset-inline-start:0;width:var(--bw)}
+.cell.bot{padding-top:calc(var(--bw) + 2px)}.cell.top{padding-bottom:calc(var(--bw) + 2px)}.cell.lft,.cell.rgt{padding:4px 14%}
 .cell .wk{font-weight:800;white-space:nowrap}.cell .mo{color:var(--muted);font-size:.85em;white-space:nowrap}
 .cell .ic{font-size:1.5em;line-height:1.1}
 .cell.chance{background:#fff6d6}.cell.community{background:#e3f0ff}.cell.start{background:#ffe9a8;font-weight:800;justify-content:center}
 .cell .lab{font-size:.8em;color:var(--muted);width:100%}
 .cell .toks{position:absolute;inset:auto 1px 1px 1px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:0}
 .cell.landed{outline:3px solid #ffcc33;outline-offset:-3px;z-index:2}
-#center{grid-column:2/13;grid-row:2/13;background:linear-gradient(170deg,#8fd3ff 0%,#c8ecff 42%,var(--felt) 42.2%,var(--felt2) 100%);position:relative;overflow:hidden;color:#fff}
+#center{grid-column:2/7;grid-row:2/7;background:linear-gradient(170deg,#8fd3ff 0%,#c8ecff 42%,var(--felt) 42.2%,var(--felt2) 100%);position:relative;overflow:hidden;color:#fff}
 #scene{position:absolute;inset:0;width:100%;height:100%}
 #centerUi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;padding:4%}
 #centerUi .title{font-weight:900;font-size:clamp(14px,2.6vw,34px);color:#0e3024;text-shadow:0 2px 0 #ffffffaa;text-align:center;margin-bottom:auto;margin-top:2%}
@@ -143,8 +144,8 @@ button.primary{background:#ffcc33;font-weight:700}
 @keyframes shake{25%{transform:rotate(-20deg) scale(1.1)}50%{transform:rotate(18deg)}75%{transform:rotate(-8deg)}}
 #turnBanner{font-weight:700;font-size:clamp(10px,1.4vw,17px);padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.35);text-align:center;margin-bottom:auto}
 /* personnages animés */
-.spr{width:clamp(13px,2.3vw,30px);aspect-ratio:2/3;flex:none;position:relative;transform-origin:50% 100%;animation:breathe 2.4s ease-in-out infinite;cursor:default;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
-.spr.kid{width:clamp(10px,1.7vw,22px)}.spr.pp{width:clamp(15px,2.7vw,34px)}
+.spr{width:clamp(17px,3.1vw,40px);aspect-ratio:2/3;flex:none;position:relative;transform-origin:50% 100%;animation:breathe 2.4s ease-in-out infinite;cursor:default;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.spr.kid{width:clamp(13px,2.3vw,30px)}.spr.pp{width:clamp(20px,3.6vw,46px)}
 .spr svg{width:100%;height:100%;display:block;overflow:visible}
 @keyframes breathe{50%{transform:translateY(-6%) scaleY(1.03)}}
 .spr .lg{transform-box:fill-box;transform-origin:50% 0}
@@ -343,24 +344,25 @@ const P2P = (() => {
 </script>
 <script>
 // ===== MOTEUR DU JEU « LA VIE EN JEU » (v2 : messages traduisibles, événements aléatoires) =====
-const N = 48;
-const HP_BAR = 20;
+const N = 24;
+const HP_BAR = 25;
 const COLORS = ['#d63031','#0984e3','#00a35c','#8e44ad'];
 const NAMES_M = ['Youssef','Omar','Mehdi','Karim','Hamza','Amine','Ilyas','Adam','Rayan','Zakaria','Nabil','Soufiane'];
 const NAMES_F = ['Yasmine','Salma','Imane','Houda','Kenza','Sara','Nour','Aya','Lina','Meryem','Hiba','Rim'];
-const LEVELS = [ { salary: 150, years: 0 }, { salary: 280, years: 2 }, { salary: 380, years: 2 }, { salary: 520, years: 3 } ];
-const DEFAULTS = { startMoney: 150, pocketMoney: 40, studentGrant: 20, marriageCost: 100, spouseYearly: 100,
-  childCost: 50, childYearly: 50, hospFee: 15, target: 1000, loot: 0.5, dice: 1, startAge: 17, eventChance: 0.25 };
-const SPECIAL = { 9: { type: 'spring', icon: '🌸' }, 15: { type: 'tax', icon: '🧾' }, 25: { type: 'summer', icon: '🏖️' },
-  32: { type: 'school', icon: '🎒' }, 39: { type: 'job', icon: '💼' }, 47: { type: 'party', icon: '🎉' } };
+const LEVELS = [ { salary: 200, years: 0 }, { salary: 330, years: 1 }, { salary: 460, years: 1 }, { salary: 600, years: 1 } ];
+const DEFAULTS = { startMoney: 200, pocketMoney: 40, studentGrant: 30, marriageCost: 100, spouseYearly: 100,
+  childCost: 50, childYearly: 50, hospFee: 15, target: 600, loot: 0.5, dice: 1, startAge: 18, eventChance: 0.3 };
+// Piste de 24 cases : chaque mois a une case « début » et une case « fin ».
+const SPECIAL = { 2: { type: 'chance', icon: '✨' }, 4: { type: 'community', icon: '🏘️' }, 5: { type: 'spring', icon: '🌸' }, 7: { type: 'tax', icon: '🧾' },
+  8: { type: 'chance', icon: '✨' }, 10: { type: 'community', icon: '🏘️' }, 13: { type: 'summer', icon: '🏖️' }, 14: { type: 'chance', icon: '✨' },
+  16: { type: 'school', icon: '🎒' }, 18: { type: 'community', icon: '🏘️' }, 19: { type: 'job', icon: '💼' }, 20: { type: 'chance', icon: '✨' },
+  22: { type: 'community', icon: '🏘️' }, 23: { type: 'party', icon: '🎉' } };
 
 function cellInfo(i) {
-  const m = Math.floor(i / 4), w = i % 4;
-  const base = { i, m, week: w + 1 };
+  const m = Math.floor(i / 2), h = i % 2;
+  const base = { i, m, half: h };
   if (i === 0) return { ...base, type: 'start', icon: '🎆' };
   if (SPECIAL[i]) return { ...base, ...SPECIAL[i] };
-  if (w === 2 && m % 2 === 0) return { ...base, type: 'chance', icon: '✨' };
-  if (w === 2 && m % 2 === 1) return { ...base, type: 'community', icon: '🏘️' };
   return { ...base, type: 'week', icon: '' };
 }
 
@@ -387,10 +389,10 @@ function newChar(g, owner, role, sex, name, age) {
 function createGame(cfg, seed) {
   const C = { ...DEFAULTS, ...cfg };
   const g = { v: 2, cfg: C, rng: makeRng(seed), nextId: 1, chars: {}, players: [], cur: 0, round: 1, phase: 'decide',
-    die: null, log: [], winner: null, win: null, lastCard: null, lastDuel: null, lastNewYear: null, lastEvent: null, eventSeq: 0 };
+    die: null, turnNo: 0, log: [], winner: null, win: null, lastCard: null, lastDuel: null, lastNewYear: null, lastEvent: null, eventSeq: 0 };
   C.players.forEach((pc, i) => {
     const p = { idx: i, name: pc.name, sex: pc.sex, color: COLORS[i], isBot: !!pc.isBot, money: C.startMoney,
-      career: { status: 'teen', level: 0, target: 0, yearsLeft: 0, yearsWorked: 0 }, needsCareer: false,
+      career: { status: C.startAge >= 18 ? 'worker' : 'teen', level: 0, target: 0, yearsLeft: 0, yearsWorked: 0 }, needsCareer: C.startAge >= 18,
       year: 1, ppId: null, spouseId: null, kids: [], alive: true, lastBirthYear: 0, botPlan: 0 };
     const c = newChar(g, i, 'pp', pc.sex, pc.name, C.startAge);
     p.ppId = c.id; g.players.push(p);
@@ -446,13 +448,13 @@ function marry(g, p) {
   log(g, 'marry', { a: c.name, b: s.name, cost: g.cfg.marriageCost, f: s.force, ag: s.agi, d: s.dodge, hp: s.maxHp }, 'good');
   return true;
 }
-function canHaveChild(g, p) { const s = spouse(g, p); return s && s.alive && kidsAlive(g, p).length < 4 && p.money >= g.cfg.childCost && p.lastBirthYear !== p.year && g.phase === 'decide'; }
+function canHaveChild(g, p) { const s = spouse(g, p); return s && s.alive && kidsAlive(g, p).length < 4 && p.money >= g.cfg.childCost && p.lastBirthTurn !== g.turnNo && g.phase === 'decide'; }
 function haveChild(g, p) {
   if (!canHaveChild(g, p)) return false;
   const sex = g.rng() < 0.5 ? 'H' : 'F'; const parent = pp(g, p);
   const k = newChar(g, p.idx, 'child', sex, freshName(g, p.idx, sex), 0);
   k.pos = parent && !parent.inHosp ? parent.pos : (parent ? parent.lastPos : 0); k.lastPos = k.pos;
-  p.kids.push(k.id); p.money -= g.cfg.childCost; p.lastBirthYear = p.year;
+  p.kids.push(k.id); p.money -= g.cfg.childCost; p.lastBirthTurn = g.turnNo;
   log(g, 'birth', { name: k.name, fam: p.name, cost: g.cfg.childCost }, 'good');
   return true;
 }
@@ -500,7 +502,7 @@ const meetsWin = (g, p) => meetsFamily(g, p) && p.money >= g.cfg.target;
 
 function passStart(g, c) {
   const p = g.players[c.owner];
-  if (c.role === 'pp') newYear(g, p);
+  newYear(g, p); // une année passe dès qu'un membre de la famille franchit le Nouvel An
   if (meetsWin(g, p)) {
     g.winner = p.idx; g.phase = 'over';
     g.win = { type: 'family', name: c.name, kids: kidsAlive(g, p).length, money: p.money };
@@ -649,7 +651,7 @@ function endTurn(g) {
   if (g.winner != null) return;
   let n = g.cur, wrapped = false;
   do { n = (n + 1) % g.players.length; if (n === 0) { g.round++; wrapped = true; } } while (!g.players[n].alive);
-  g.cur = n;
+  g.cur = n; g.turnNo++;
   if (wrapped && g.rng() < g.cfg.eventChance) randomEvent(g);
   if (g.winner != null) return;
   if (!g.players[g.cur].alive) { return endTurn(g); }
@@ -700,7 +702,7 @@ fr: {
   subtitle: 'Un jeu de plateau entre Monopoly, Parchís et la vraie vie : grandir, étudier, travailler, fonder une famille… et survivre aux duels.',
   nPlayers: 'Nombre de joueurs', p2: '2 joueurs (1 contre 1)', p3: '3 joueurs', p4: '4 joueurs',
   male: 'Homme', female: 'Femme', human: 'Humain', bot: 'Ordi', playerName: 'Nom du joueur {n}', botName: 'Ordinateur',
-  target: 'Argent à posséder pour gagner', t600: '600 DH (partie courte)', t1000: '1 000 DH (recommandé)', t1500: '1 500 DH (partie longue)',
+  target: 'Argent à posséder pour gagner', t600: '400 DH (partie express)', t1000: '600 DH (recommandé)', t1500: '900 DH (partie longue)', h0: 'début', h1: 'fin',
   loot: "Butin du gagnant d'un duel", l25: "25 % de l'argent du perdant", l50: "50 % de l'argent du perdant", l100: "100 % de l'argent du perdant",
   dice: 'Dés', d1: '1 dé (règle normale)', d2: '2 dés (partie rapide)', speed: 'Vitesse des animations', slow: 'Lente', normal: 'Normale', fast: 'Rapide',
   start: 'Commencer la partie', resume: 'Reprendre la partie sauvegardée', rules: '📖 Règles du jeu', rulesShort: '📖 Règles', newGame: '🏠 Nouvelle partie',
@@ -720,7 +722,7 @@ fr: {
   copied: 'Copié !', inviteCopied: 'Invitation copiée : collez-la dans WhatsApp.', noMove: "Aucun personnage ne peut bouger (tous à l'hôpital).",
   connLost: "Connexion perdue avec l'organisateur : reconnexion automatique…", sendFail: "⚠️ Connexion perdue : le coup n'a pas pu être envoyé.",
   netOk: '🟢 connecté', netLost: '🔴 reconnexion…', netRe: '🟠 reconnexion…', netBad: '🟠 réseau instable',
-  boardSub: 'Une case = une semaine · un tour = une année', hospital: '🏥 HÔPITAL', turnOf: 'Au tour de {name} · tour {n}', hasWon: '🏆 {name} a gagné !',
+  boardSub: 'Une case = un demi-mois · un tour = une année', hospital: '🏥 HÔPITAL', turnOf: 'Au tour de {name} · tour {n}', hasWon: '🏆 {name} a gagné !',
   you: '(vous)', year: 'Année {n}', income: 'revenu {a} DH/an, charges {b} DH/an', chipSpouse: '💍 conjoint', famOut: 'Famille éliminée', age: '{n} ans', minor: 'mineur', hospT: '🏥 {n} tour(s)',
   teen: 'Lycéen (argent de poche)', student: 'Étudiant en {level} (encore {n} an(s))', worker: 'Travailleur — {level}',
   lv0: 'Sans diplôme', lv1: 'Licence', lv2: 'Master', lv3: 'Doctorat',
@@ -761,14 +763,14 @@ fr: {
   ev_quake: ['Tremblement de terre', '{name} perd 30 PV.'], ev_genie: ['Génie de la lampe', '{name} gagne +4 en Force, Agilité et Esquive.'], ev_portal: ['Portail magique', '{name} est téléporté(e) sur une case au hasard.'],
   ev_witch: ['Sort de la sorcière', '{name} perd 3 en Esquive et 2 en Agilité.'], ev_angel: ['Ange gardien', '{name} est soigné(e) et reçoit un bouclier.'],
   ev_thief: ['Cambriolage', 'La famille {fam} perd 60 DH.'], ev_jackpot: ['Gros lot', 'La famille {fam} gagne 120 DH.'],
-  rulesBody: `<h4>Le plateau</h4>48 cases = 12 mois de 4 semaines. La case Départ est le Nouvel An : à chaque passage du personnage principal (★), une année passe : tout le monde vieillit, vous touchez vos revenus et payez vos charges.
-<h4>Votre famille</h4>Chaque joueur choisit son sexe et commence avec un personnage principal de 17 ans. À chaque tour, lancez le dé et choisissez quel personnage avancer (comme au Parchís). Ils portent votre couleur et l'initiale de leur prénom.
-<h4>Argent</h4>Avant 18 ans : 40 DH d'argent de poche par an. Ensuite : travailler sans diplôme (150 DH/an) ou étudier : Licence (2 ans), Master (+2), Doctorat (+3). Pendant les études : 20 DH/an, puis 280 / 380 / 520 DH/an.
-<h4>Mariage et enfants</h4>Mariage : 100 DH puis 100 DH/an. Le conjoint a des caractéristiques au hasard. Enfant : 50 DH puis 50 DH/an (4 max, 1 par an). Avec un conjoint en bonne santé, on guérit 2 fois plus vite à l'hôpital.
-<h4>Duels</h4>Deux adultes de familles différentes sur la même case : duel automatique en 3 manches. Le gagnant prend une part de l'argent du perdant ; le perdant va à l'hôpital, ou meurt s'il n'a plus de PV. Pas de duel avant 18 ans.
-<h4>Hôpital</h4>Sous 40 % de PV : hôpital, 1 tour par barre manquante (20 PV), 15 DH par tour.
+  rulesBody: `<h4>Le plateau</h4>24 cases = les 12 mois de l'année, avec une case « début » et une case « fin » pour chaque mois. Départ = Nouvel An : dès qu'un membre de votre famille le franchit, une année passe : tout le monde vieillit, vous touchez vos revenus et payez vos charges.
+<h4>Votre famille</h4>Chaque joueur choisit son sexe et commence avec un personnage principal de 18 ans et 200 DH (l'argent de poche économisé). À chaque tour, lancez le dé et choisissez quel personnage avancer (comme au Parchís). Ils portent votre couleur et l'initiale de leur prénom.
+<h4>Argent</h4>Au premier tour, choisissez : travailler sans diplôme (200 DH/an) ou étudier. Chaque diplôme prend 1 an : Licence, puis Master, puis Doctorat. Pendant les études : 30 DH/an, puis 330 / 460 / 600 DH/an.
+<h4>Mariage et enfants</h4>Mariage : 100 DH puis 100 DH/an. Le conjoint a des caractéristiques au hasard. Enfant : 50 DH puis 50 DH/an (1 par tour, 4 au maximum). Avec un conjoint en bonne santé, on guérit 2 fois plus vite à l'hôpital.
+<h4>Duels</h4>Deux adultes de familles différentes sur la même case : duel automatique en 3 manches. Le gagnant prend une part de l'argent du perdant ; le perdant va à l'hôpital, ou meurt s'il n'a plus de PV. Les enfants ne se battent pas.
+<h4>Hôpital</h4>Sous 40 % de PV : hôpital, 1 tour par barre manquante (25 PV), 15 DH par tour.
 <h4>Événements</h4>Au hasard, entre deux tours, un événement magique ou un coup du sort peut toucher tous les personnages ou un seul.
-<h4>Gagner</h4>Faire passer un personnage par la case Départ avec un conjoint, 3 enfants et la somme choisie ; ou éliminer tous les adversaires.`,
+<h4>Gagner</h4>Faire passer un personnage par Départ avec un conjoint, 3 enfants et la somme choisie (600 DH conseillés : environ 30 tours) ; ou éliminer tous les adversaires.`,
 },
 en: {
   months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -777,7 +779,7 @@ en: {
   subtitle: 'A board game between Monopoly, Parcheesi and real life: grow up, study, work, start a family… and survive the duels.',
   nPlayers: 'Number of players', p2: '2 players (1 vs 1)', p3: '3 players', p4: '4 players',
   male: 'Man', female: 'Woman', human: 'Human', bot: 'CPU', playerName: 'Player {n} name', botName: 'Computer',
-  target: 'Money needed to win', t600: '600 DH (short game)', t1000: '1,000 DH (recommended)', t1500: '1,500 DH (long game)',
+  target: 'Money needed to win', t600: '400 DH (express game)', t1000: '600 DH (recommended)', t1500: '900 DH (long game)', h0: 'early', h1: 'late',
   loot: "Duel winner's loot", l25: "25% of the loser's money", l50: "50% of the loser's money", l100: "100% of the loser's money",
   dice: 'Dice', d1: '1 die (normal rule)', d2: '2 dice (quick game)', speed: 'Animation speed', slow: 'Slow', normal: 'Normal', fast: 'Fast',
   start: 'Start the game', resume: 'Resume saved game', rules: '📖 Game rules', rulesShort: '📖 Rules', newGame: '🏠 New game',
@@ -797,7 +799,7 @@ en: {
   copied: 'Copied!', inviteCopied: 'Invitation copied: paste it into WhatsApp.', noMove: 'No character can move (all in hospital).',
   connLost: 'Connection to the host lost: reconnecting…', sendFail: '⚠️ Connection lost: the move could not be sent.',
   netOk: '🟢 connected', netLost: '🔴 reconnecting…', netRe: '🟠 reconnecting…', netBad: '🟠 unstable network',
-  boardSub: 'One square = one week · one lap = one year', hospital: '🏥 HOSPITAL', turnOf: "{name}'s turn · round {n}", hasWon: '🏆 {name} won!',
+  boardSub: 'One square = half a month · one lap = one year', hospital: '🏥 HOSPITAL', turnOf: "{name}'s turn · round {n}", hasWon: '🏆 {name} won!',
   you: '(you)', year: 'Year {n}', income: 'income {a} DH/yr, costs {b} DH/yr', chipSpouse: '💍 spouse', famOut: 'Family eliminated', age: '{n} yrs', minor: 'minor', hospT: '🏥 {n} turn(s)',
   teen: 'High-schooler (pocket money)', student: 'Studying {level} ({n} yr(s) left)', worker: 'Worker — {level}',
   lv0: 'No degree', lv1: "Bachelor's", lv2: "Master's", lv3: 'PhD',
@@ -838,14 +840,14 @@ en: {
   ev_quake: ['Earthquake', '{name} loses 30 HP.'], ev_genie: ['Genie of the lamp', '{name} gains +4 Strength, Agility and Dodge.'], ev_portal: ['Magic portal', '{name} is teleported to a random square.'],
   ev_witch: ["Witch's spell", '{name} loses 3 Dodge and 2 Agility.'], ev_angel: ['Guardian angel', '{name} is healed and gets a shield.'],
   ev_thief: ['Burglary', 'The {fam} family loses 60 DH.'], ev_jackpot: ['Jackpot', 'The {fam} family wins 120 DH.'],
-  rulesBody: `<h4>The board</h4>48 squares = 12 months of 4 weeks. Start is New Year: each time the main character (★) passes it, a year goes by: everyone ages, you collect income and pay costs.
-<h4>Your family</h4>Each player picks a sex and starts with a 17-year-old main character. Each turn, roll the die and choose which character to move (like Parcheesi). They wear your colour and the initial of their name.
-<h4>Money</h4>Before 18: 40 DH pocket money a year. Then: work with no degree (150 DH/yr) or study: Bachelor's (2 yrs), Master's (+2), PhD (+3). While studying: 20 DH/yr, then 280 / 380 / 520 DH/yr.
-<h4>Marriage and children</h4>Marriage: 100 DH then 100 DH/yr. Your spouse has random stats. Child: 50 DH then 50 DH/yr (max 4, 1 per year). With a healthy spouse you heal twice as fast in hospital.
-<h4>Duels</h4>Two adults from different families on the same square: automatic 3-round duel. The winner takes part of the loser's money; the loser goes to hospital, or dies at 0 HP. No duels before 18.
-<h4>Hospital</h4>Below 40% HP: hospital, 1 turn per missing bar (20 HP), 15 DH per turn.
+  rulesBody: `<h4>The board</h4>24 squares = the 12 months of the year, with an "early" and a "late" square for each month. Start = New Year: as soon as any member of your family crosses it, a year goes by: everyone ages, you collect income and pay costs.
+<h4>Your family</h4>Each player picks a sex and starts with an 18-year-old main character and 200 DH (saved pocket money). Each turn, roll the die and choose which character to move (like Parcheesi). They wear your colour and the initial of their name.
+<h4>Money</h4>On the first turn, choose: work with no degree (200 DH/yr) or study. Each degree takes 1 year: Bachelor's, then Master's, then PhD. While studying: 30 DH/yr, then 330 / 460 / 600 DH/yr.
+<h4>Marriage and children</h4>Marriage: 100 DH then 100 DH/yr. Your spouse has random stats. Child: 50 DH then 50 DH/yr (1 per turn, max 4). With a healthy spouse you heal twice as fast in hospital.
+<h4>Duels</h4>Two adults from different families on the same square: automatic 3-round duel. The winner takes part of the loser's money; the loser goes to hospital, or dies at 0 HP. Children don't fight.
+<h4>Hospital</h4>Below 40% HP: hospital, 1 turn per missing bar (25 HP), 15 DH per turn.
 <h4>Events</h4>At random between rounds, a magic event or a twist of fate can hit every character or just one.
-<h4>Winning</h4>Bring a character through Start with a spouse, 3 children and the chosen amount; or eliminate all opponents.`,
+<h4>Winning</h4>Bring a character through Start with a spouse, 3 children and the chosen amount (600 DH recommended: about 30 rounds); or eliminate all opponents.`,
 },
 ar: {
   months: ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
@@ -854,7 +856,7 @@ ar: {
   subtitle: 'لعبة لوحية بين المونوبولي والبارتشيسي والحياة الحقيقية: اكبر، ادرس، اعمل، كوّن أسرة… ونجُ من المبارزات.',
   nPlayers: 'عدد اللاعبين', p2: 'لاعبان (1 ضد 1)', p3: '3 لاعبين', p4: '4 لاعبين',
   male: 'رجل', female: 'امرأة', human: 'إنسان', bot: 'حاسوب', playerName: 'اسم اللاعب {n}', botName: 'الحاسوب',
-  target: 'المال اللازم للفوز', t600: '600 درهم (لعبة قصيرة)', t1000: '1000 درهم (موصى به)', t1500: '1500 درهم (لعبة طويلة)',
+  target: 'المال اللازم للفوز', t600: '400 درهم (لعبة سريعة)', t1000: '600 درهم (موصى به)', t1500: '900 درهم (لعبة طويلة)', h0: 'بداية', h1: 'نهاية',
   loot: 'غنيمة الفائز في المبارزة', l25: '25٪ من مال الخاسر', l50: '50٪ من مال الخاسر', l100: '100٪ من مال الخاسر',
   dice: 'النرد', d1: 'نرد واحد (القاعدة العادية)', d2: 'نردان (لعبة سريعة)', speed: 'سرعة الحركة', slow: 'بطيئة', normal: 'عادية', fast: 'سريعة',
   start: 'ابدأ اللعبة', resume: 'استئناف اللعبة المحفوظة', rules: '📖 قواعد اللعبة', rulesShort: '📖 القواعد', newGame: '🏠 لعبة جديدة',
@@ -874,7 +876,7 @@ ar: {
   copied: 'تم النسخ!', inviteCopied: 'تم نسخ الدعوة: الصقها في واتساب.', noMove: 'لا يمكن لأي شخصية أن تتحرك (الجميع في المستشفى).',
   connLost: 'انقطع الاتصال بالمنظِّم: إعادة الاتصال تلقائيًا…', sendFail: '⚠️ انقطع الاتصال: تعذر إرسال الحركة.',
   netOk: '🟢 متصل', netLost: '🔴 إعادة الاتصال…', netRe: '🟠 إعادة الاتصال…', netBad: '🟠 شبكة غير مستقرة',
-  boardSub: 'خانة = أسبوع · دورة = سنة', hospital: '🏥 المستشفى', turnOf: 'دور {name} · الجولة {n}', hasWon: '🏆 فاز {name}!',
+  boardSub: 'خانة = نصف شهر · دورة = سنة', hospital: '🏥 المستشفى', turnOf: 'دور {name} · الجولة {n}', hasWon: '🏆 فاز {name}!',
   you: '(أنت)', year: 'السنة {n}', income: 'الدخل {a} درهم/سنة، المصاريف {b} درهم/سنة', chipSpouse: '💍 زوج/زوجة', famOut: 'تم إقصاء الأسرة', age: '{n} سنة', minor: 'قاصر', hospT: '🏥 {n} دور',
   teen: 'تلميذ ثانوي (مصروف الجيب)', student: 'طالب في {level} (باقي {n} سنة)', worker: 'عامل — {level}',
   lv0: 'بدون شهادة', lv1: 'الإجازة', lv2: 'الماستر', lv3: 'الدكتوراه',
@@ -915,14 +917,14 @@ ar: {
   ev_quake: ['زلزال', '{name} يفقد 30 نقطة حياة.'], ev_genie: ['جني المصباح', '{name} يكسب +4 قوة ورشاقة وتفادٍ.'], ev_portal: ['البوابة السحرية', 'يُنقل {name} إلى خانة عشوائية.'],
   ev_witch: ['تعويذة الساحرة', '{name} يفقد 3 تفادٍ و2 رشاقة.'], ev_angel: ['الملاك الحارس', 'يُشفى {name} ويحصل على درع.'],
   ev_thief: ['سرقة', 'تفقد أسرة {fam} 60 درهم.'], ev_jackpot: ['الجائزة الكبرى', 'تربح أسرة {fam} 120 درهم.'],
-  rulesBody: `<h4>اللوحة</h4>48 خانة = 12 شهرًا من 4 أسابيع. خانة الانطلاق هي رأس السنة: كلما مرّت بها الشخصية الرئيسية (★) تمضي سنة: يكبر الجميع، وتتقاضى دخلك وتدفع مصاريفك.
-<h4>أسرتك</h4>يختار كل لاعب جنسه ويبدأ بشخصية رئيسية عمرها 17 سنة. في كل دور ارمِ النرد واختر الشخصية التي تحركها (كما في البارتشيسي). تحمل لونك والحرف الأول من اسمها.
-<h4>المال</h4>قبل 18 سنة: 40 درهم مصروف جيب سنويًا. بعدها: العمل بدون شهادة (150 درهم/سنة) أو الدراسة: الإجازة (سنتان)، الماستر (+2)، الدكتوراه (+3). أثناء الدراسة: 20 درهم/سنة، ثم 280 / 380 / 520 درهم/سنة.
-<h4>الزواج والأطفال</h4>الزواج: 100 درهم ثم 100 درهم/سنة. خصائص الزوج عشوائية. الطفل: 50 درهم ثم 50 درهم/سنة (4 كحد أقصى، واحد في السنة). مع زوج بصحة جيدة تُشفى أسرع مرتين في المستشفى.
-<h4>المبارزات</h4>راشدان من أسرتين مختلفتين في الخانة نفسها: مبارزة تلقائية من 3 جولات. يأخذ الفائز جزءًا من مال الخاسر؛ ويذهب الخاسر إلى المستشفى أو يموت إن نفدت نقاط حياته. لا مبارزة قبل 18 سنة.
-<h4>المستشفى</h4>تحت 40٪ من نقاط الحياة: المستشفى، دور لكل خانة ناقصة (20 نقطة)، و15 درهم لكل دور.
+  rulesBody: `<h4>اللوحة</h4>24 خانة = أشهر السنة الاثنا عشر، لكل شهر خانة «بداية» وخانة «نهاية». الانطلاق = رأس السنة: كلما عبره أي فرد من أسرتك تمضي سنة: يكبر الجميع، وتتقاضى دخلك وتدفع مصاريفك.
+<h4>أسرتك</h4>يختار كل لاعب جنسه ويبدأ بشخصية رئيسية عمرها 18 سنة و200 درهم (مصروف جيب مُدَّخر). في كل دور ارمِ النرد واختر الشخصية التي تحركها (كما في البارتشيسي). تحمل لونك والحرف الأول من اسمها.
+<h4>المال</h4>في الدور الأول اختر: العمل بدون شهادة (200 درهم/سنة) أو الدراسة. كل شهادة تستغرق سنة: الإجازة ثم الماستر ثم الدكتوراه. أثناء الدراسة: 30 درهم/سنة، ثم 330 / 460 / 600 درهم/سنة.
+<h4>الزواج والأطفال</h4>الزواج: 100 درهم ثم 100 درهم/سنة. خصائص الزوج عشوائية. الطفل: 50 درهم ثم 50 درهم/سنة (واحد في كل دور، 4 كحد أقصى). مع زوج بصحة جيدة تُشفى أسرع مرتين في المستشفى.
+<h4>المبارزات</h4>راشدان من أسرتين مختلفتين في الخانة نفسها: مبارزة تلقائية من 3 جولات. يأخذ الفائز جزءًا من مال الخاسر؛ ويذهب الخاسر إلى المستشفى أو يموت إن نفدت نقاط حياته. الأطفال لا يتبارزون.
+<h4>المستشفى</h4>تحت 40٪ من نقاط الحياة: المستشفى، دور لكل خانة ناقصة (25 نقطة)، و15 درهم لكل دور.
 <h4>الأحداث</h4>عشوائيًا بين الجولات، قد يصيب حدث سحري أو ضربة قدر كل الشخصيات أو شخصية واحدة.
-<h4>الفوز</h4>أن تمر شخصية بخانة الانطلاق مع زوج و3 أطفال والمبلغ المختار؛ أو إقصاء كل الخصوم.`,
+<h4>الفوز</h4>أن تمر شخصية بالانطلاق مع زوج و3 أطفال والمبلغ المختار (600 درهم موصى به: حوالي 30 جولة)؛ أو إقصاء كل الخصوم.`,
 },
 dar: {
   months: ['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'],
@@ -931,7 +933,7 @@ dar: {
   subtitle: 'لعبة ديال البلاطو بين المونوبولي والبارتشي والحياة الحقيقية: كبر، قرا، خدم، دير العائلة… وعيش من المبارزات.',
   nPlayers: 'شحال من لاعب', p2: 'جوج لاعبين (1 ضد 1)', p3: '3 ديال اللاعبين', p4: '4 ديال اللاعبين',
   male: 'راجل', female: 'مرا', human: 'بنادم', bot: 'البيسي', playerName: 'سمية اللاعب {n}', botName: 'البيسي',
-  target: 'شحال خاصك من الفلوس باش تربح', t600: '600 درهم (طرح قصير)', t1000: '1000 درهم (ننصحك بيه)', t1500: '1500 درهم (طرح طويل)',
+  target: 'شحال خاصك من الفلوس باش تربح', t600: '400 درهم (طرح زربان)', t1000: '600 درهم (ننصحك بيه)', t1500: '900 درهم (طرح طويل)', h0: 'بداية', h1: 'آخر',
   loot: 'شنو كياخد اللي ربح المبارزة', l25: '25٪ من فلوس اللي خسر', l50: '50٪ من فلوس اللي خسر', l100: '100٪ من فلوس اللي خسر',
   dice: 'الزهر', d1: 'زهر واحد (القاعدة العادية)', d2: 'جوج زهورة (طرح زربان)', speed: 'السرعة ديال الحركة', slow: 'بشوية', normal: 'عادية', fast: 'بالزربة',
   start: 'بدا الطرح', resume: 'كمّل الطرح اللي محفوظ', rules: '📖 القواعد ديال اللعبة', rulesShort: '📖 القواعد', newGame: '🏠 طرح جديد',
@@ -951,7 +953,7 @@ dar: {
   copied: 'تنسخ!', inviteCopied: 'العراضة تنسخات: لصقها فالواتساب.', noMove: 'حتى شخصية ما تقدر تتحرك (كاملين فالسبيطار).',
   connLost: 'تقطع الاتصال مع المنظم: كنعاودو نتصلو بوحدنا…', sendFail: '⚠️ تقطع الاتصال: الحركة ما تصيفطاتش.',
   netOk: '🟢 متصل', netLost: '🔴 كنعاودو نتصلو…', netRe: '🟠 كنعاودو نتصلو…', netBad: '🟠 الريزو ضعيف',
-  boardSub: 'خانة = سيمانة · دورة = عام', hospital: '🏥 السبيطار', turnOf: 'نوبة {name} · الدورة {n}', hasWon: '🏆 {name} ربح!',
+  boardSub: 'خانة = نص شهر · دورة = عام', hospital: '🏥 السبيطار', turnOf: 'نوبة {name} · الدورة {n}', hasWon: '🏆 {name} ربح!',
   you: '(نتا)', year: 'العام {n}', income: 'المدخول {a} درهم/عام، المصاريف {b} درهم/عام', chipSpouse: '💍 الزوج/الزوجة', famOut: 'العائلة خرجات', age: '{n} عام', minor: 'صغير', hospT: '🏥 {n} نوبة',
   teen: 'قاري فالثانوي (مصروف الجيب)', student: 'كيقرا {level} (باقي {n} عام)', worker: 'خدام — {level}',
   lv0: 'بلا ديبلوم', lv1: 'الليصانص', lv2: 'الماستر', lv3: 'الدكتوراه',
@@ -992,14 +994,14 @@ dar: {
   ev_quake: ['الزلزال', '{name} نقصو ليه 30 ديال الحياة.'], ev_genie: ['جني المصباح', '{name} زاد +4 فالقوة والخفة والزيغان.'], ev_portal: ['الباب السحري', '{name} تنقل لخانة على حساب الزهر.'],
   ev_witch: ['سحر الساحرة', '{name} نقص ليه 3 فالزيغان و2 فالخفة.'], ev_angel: ['الملاك الحارس', '{name} برا وخدا درع.'],
   ev_thief: ['شفرة', 'عائلة {fam} خسرات 60 درهم.'], ev_jackpot: ['الجائزة الكبيرة', 'عائلة {fam} ربحات 120 درهم.'],
-  rulesBody: `<h4>البلاطو</h4>48 خانة = 12 شهر ديال 4 سيمانات. خانة الانطلاق هي راس العام: كل مرة كتدوز منها الشخصية الرئيسية (★) كيدوز عام: كلشي كيكبر، كتشد المدخول وكتخلص المصاريف.
-<h4>العائلة ديالك</h4>كل لاعب كيختار الجنس ديالو وكيبدا بشخصية رئيسية عندها 17 عام. فكل نوبة لوح الزهر وختار شمن شخصية تحرك (بحال البارتشي). كيلبسو اللون ديالك والحرف اللول من سميتهم.
-<h4>الفلوس</h4>قبل 18 عام: 40 درهم مصروف الجيب فالعام. من بعد: تخدم بلا ديبلوم (150 درهم/عام) ولا تقرا: الليصانص (2 سنين)، الماستر (+2)، الدكتوراه (+3). وانت كتقرا: 20 درهم/عام، ومن بعد 280 / 380 / 520 درهم/عام.
-<h4>الزواج والولاد</h4>الزواج: 100 درهم ومن بعد 100 درهم/عام. الزوج عندو خصائص على حساب الزهر. الولد: 50 درهم ومن بعد 50 درهم/عام (4 ماكس، واحد فالعام). مع زوج صحيح كتبرا جوج مرات بالزربة فالسبيطار.
-<h4>المبارزات</h4>جوج كبار من عائلتين مختالفين فنفس الخانة: مبارزة بوحدها ف3 جولات. اللي ربح كياخد جزء من فلوس اللي خسر؛ واللي خسر كيمشي للسبيطار، ولا كيموت إلا سالات ليه الحياة. ما كايناش مبارزة قبل 18 عام.
-<h4>السبيطار</h4>تحت 40٪ ديال الحياة: السبيطار، نوبة على كل خانة ناقصة (20)، و15 درهم فكل نوبة.
+  rulesBody: `<h4>البلاطو</h4>24 خانة = 12 شهر ديال العام، كل شهر فيه خانة «بداية» وخانة «آخر». الانطلاق = راس العام: غير يدوز منو شي واحد من العائلة ديالك كيدوز عام: كلشي كيكبر، كتشد المدخول وكتخلص المصاريف.
+<h4>العائلة ديالك</h4>كل لاعب كيختار الجنس ديالو وكيبدا بشخصية رئيسية عندها 18 عام و200 درهم (مصروف الجيب اللي جمع). فكل نوبة لوح الزهر وختار شمن شخصية تحرك (بحال البارتشي). كيلبسو اللون ديالك والحرف اللول من سميتهم.
+<h4>الفلوس</h4>فالنوبة اللولة ختار: تخدم بلا ديبلوم (200 درهم/عام) ولا تقرا. كل ديبلوم كياخد عام: الليصانص، من بعد الماستر، من بعد الدكتوراه. وانت كتقرا: 30 درهم/عام، ومن بعد 330 / 460 / 600 درهم/عام.
+<h4>الزواج والولاد</h4>الزواج: 100 درهم ومن بعد 100 درهم/عام. الزوج عندو خصائص على حساب الزهر. الولد: 50 درهم ومن بعد 50 درهم/عام (واحد فكل نوبة، 4 ماكس). مع زوج صحيح كتبرا جوج مرات بالزربة فالسبيطار.
+<h4>المبارزات</h4>جوج كبار من عائلتين مختالفين فنفس الخانة: مبارزة بوحدها ف3 جولات. اللي ربح كياخد جزء من فلوس اللي خسر؛ واللي خسر كيمشي للسبيطار، ولا كيموت إلا سالات ليه الحياة. الدراري الصغار ما كيتضاربوش.
+<h4>السبيطار</h4>تحت 40٪ ديال الحياة: السبيطار، نوبة على كل خانة ناقصة (25)، و15 درهم فكل نوبة.
 <h4>الأحداث</h4>على حساب الزهر، بين الدورات، يقدر يطيح حدث سحري ولا مصيبة على الشخصيات كاملين ولا على وحدة.
-<h4>كيفاش تربح</h4>دوز شخصية من خانة الانطلاق مع الزوج، 3 ولاد والمبلغ اللي ختاريتو؛ ولا خرّج الخصوم كاملين.`,
+<h4>كيفاش تربح</h4>دوز شخصية من الانطلاق مع الزوج، 3 ولاد والمبلغ اللي ختاريتو (600 درهم ننصحك بيه: تقريبا 30 دورة)؛ ولا خرّج الخصوم كاملين.`,
 },
 };
 let LANG = 'fr';
@@ -1010,7 +1012,7 @@ function t(k, p) {
   if (p) s = s.replace(/\{(\w+)\}/g, (m, x) => (p[x] != null ? p[x] : m));
   return s;
 }
-function cellName(i) { if (i === 0) return t('cell_start'); const m = Math.floor(i / 4); return t('months')[m] + ' ' + t('wk') + ((i % 4) + 1); }
+function cellName(i) { if (i === 0) return t('cell_start'); const m = Math.floor(i / 2); return t('months')[m] + ' (' + t('h' + (i % 2)) + ')'; }
 
 </script>
 <script>
@@ -1106,18 +1108,18 @@ function tokEl(c,extra){
 }
 
 // ---------- plateau ----------
-function coord(i){ if(i<=12) return [13,13-i,'bot']; if(i<=24) return [13-(i-12),1,'lft']; if(i<=36) return [1,1+(i-24),'top']; return [1+(i-36),13,'rgt']; }
+function coord(i){ if(i<=6) return [7,7-i,'bot']; if(i<=12) return [13-i,1,'lft']; if(i<=18) return [1,1+(i-12),'top']; return [1+(i-18),7,'rgt']; }
 function buildBoard(){
   const b=$('#board'); b.innerHTML='';
   for(let i=0;i<N;i++){
     const ci=cellInfo(i); const [r,c,side]=coord(i);
     const d=document.createElement('div');
-    d.className='cell '+ci.type+' '+([0,12,24,36].includes(i)?'corner':side);
+    d.className='cell '+ci.type+' '+side+([0,6,12,18].includes(i)?' corner':'');
     d.id='cell'+i; d.style.gridRow=r; d.style.gridColumn=c;
     d.style.setProperty('--b',ci.type==='start'?'#ffcc33':MONTH_COLORS[ci.m]);
     d.title=cellName(i)+(ci.type!=='week'&&ci.type!=='start'?' — '+t('cell_'+ci.type):'');
     if(ci.type==='start') d.innerHTML=`<div class="ic">🎆</div><div class="wk">${t('cell_start')}</div><div class="mo">${t('cell_startSub')}</div><div class="toks"></div>`;
-    else d.innerHTML=`<div class="band"></div><div class="wk">${esc(t('monthsShort')[ci.m])}</div><div class="mo">${t('wk')}${ci.week}</div>`+(ci.icon?`<div class="ic">${ci.icon}</div>`:'')+(ci.type!=='week'&&!['lft','rgt'].includes(side)?`<div class="lab">${t('cell_'+ci.type)}</div>`:'')+`<div class="toks"></div>`;
+    else d.innerHTML=`<div class="band"></div><div class="wk">${esc(t('monthsShort')[ci.m])}</div><div class="mo">${t('h'+ci.half)}</div>`+(ci.icon?`<div class="ic">${ci.icon}</div>`:'')+(ci.type!=='week'?`<div class="lab">${t('cell_'+ci.type)}</div>`:'')+`<div class="toks"></div>`;
     b.appendChild(d);
   }
   const ctr=document.createElement('div'); ctr.id='center';
